@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartTourX</title>
+</head>
+<body>
+<h2>Wellness Tourism Purchase Prediction</h2>
+
+<form action="/predict" method="post">
+
+Age: <input type="number" name="Age" required><br><br>
+
+Gender:
+<select name="Gender">
+  <option>Male</option>
+  <option>Female</option>
+</select><br><br>
+
+Marital Status:
+<select name="MaritalStatus">
+  <option>Married</option>
+  <option>Unmarried</option>
+</select><br><br>
+
+Type of Contact:
+<select name="TypeofContact">
+  <option>Company Invited</option>
+  <option>Self Enquiry</option>
+</select><br><br>
+
+Occupation:
+<select name="Occupation">
+  <option>Salaried</option>
+  <option>Small Business</option>
+  <option>Large Business</option>
+  <option>Free Lancer</option>
+</select><br><br>
+
+Product Pitched:
+<select name="ProductPitched">
+  <option>Basic</option>
+  <option>Deluxe</option>
+  <option>Standard</option>
+  <option>Super Deluxe</option>
+</select><br><br>
+
+City Tier: <input type="number" name="CityTier" min="1" max="3"><br><br>
+Duration Of Pitch: <input type="number" name="DurationOfPitch"><br><br>
+Number Of Followups: <input type="number" name="NumberOfFollowups"><br><br>
+Preferred Property Star: <input type="number" name="PreferredPropertyStar"><br><br>
+Number Of Trips: <input type="number" name="NumberOfTrips"><br><br>
+Passport (1/0): <input type="number" name="Passport"><br><br>
+Pitch Satisfaction Score: <input type="number" name="PitchSatisfactionScore"><br><br>
+Own Car (1/0): <input type="number" name="OwnCar"><br><br>
+Children Visiting: <input type="number" name="NumberOfChildrenVisiting"><br><br>
+
+Designation:
+<select name="Designation">
+  <option>Executive</option>
+  <option>Manager</option>
+  <option>Senior Manager</option>
+  <option>AVP</option>
+</select><br><br>
+
+Monthly Income: <input type="number" name="MonthlyIncome"><br><br>
+
+<button type="submit">Predict</button>
+</form>
+
+{% if prediction_text %}
+<h3>{{ prediction_text }}</h3>
+{% endif %}
+
+</body>
+</html>

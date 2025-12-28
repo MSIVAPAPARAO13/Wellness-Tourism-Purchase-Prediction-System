@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Model Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<h2>📊 SmartTourX – Model Performance Dashboard</h2>
+
+<p><strong>Final Model:</strong> XGBoost</p>
+
+<ul>
+    <li>Accuracy: {{ metrics.accuracy }}</li>
+    <li>F1 Score: {{ metrics.f1 }}</li>
+    <li>ROC AUC: {{ metrics.roc_auc }}</li>
+</ul>
+
+<hr>
+
+<canvas id="performanceChart" width="400" height="200"></canvas>
+
+<script>
+const metrics = JSON.parse('{{ metrics | tojson }}');
+
+const ctx = document.getElementById('performanceChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Accuracy', 'F1 Score', 'ROC AUC'],
+        datasets: [{
+            label: 'XGBoost Performance',
+            data: [
+                metrics.accuracy,
+                metrics.f1,
+                metrics.roc_auc
+            ],
+            backgroundColor: [
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 206, 86, 0.7)',
+                'rgba(75, 192, 192, 0.7)'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 1
+            }
+        }
+    }
+});
+</script>
+
+<br>
+<a href="/">⬅ Back to Prediction</a>
+
+</body>
+</html>

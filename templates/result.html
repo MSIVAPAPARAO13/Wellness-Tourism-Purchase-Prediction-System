@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+</head>
+<body>
+<h2>Prediction Result</h2>
+
+<h3>{{ prediction }}</h3>
+<p>Probability: {{ prob }}</p>
+
+<progress value="{{ prob }}" max="1" style="width:300px;"></progress>
+
+<br><br>
+<a href="/">New Prediction</a> |
+<a href="/dashboard">Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartTourX</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+<h2>Wellness Tourism Purchase Prediction</h2>
+
+<form action="/predict" method="post">
+
+Age: <input type="number" name="Age" required>
+
+Gender:
+<select name="Gender">
+  <option>Male</option>
+  <option>Female</option>
+</select>
+
+Marital Status:
+<select name="MaritalStatus">
+  <option>Married</option>
+  <option>Unmarried</option>
+</select>
+
+Type of Contact:
+<select name="TypeofContact">
+  <option>Company Invited</option>
+  <option>Self Enquiry</option>
+</select>
+
+Occupation:
+<select name="Occupation">
+  <option>Salaried</option>
+  <option>Small Business</option>
+  <option>Large Business</option>
+  <option>Free Lancer</option>
+</select>
+
+Product Pitched:
+<select name="ProductPitched">
+  <option>Basic</option>
+  <option>Deluxe</option>
+  <option>Standard</option>
+  <option>Super Deluxe</option>
+</select>
+
+City Tier: <input type="number" name="CityTier" min="1" max="3">
+
+Duration Of Pitch: <input type="number" name="DurationOfPitch">
+
+Followups: <input type="number" name="NumberOfFollowups">
+
+Preferred Property Star: <input type="number" name="PreferredPropertyStar">
+
+Trips: <input type="number" name="NumberOfTrips">
+
+Passport (0/1): <input type="number" name="Passport">
+
+Pitch Satisfaction Score: <input type="number" name="PitchSatisfactionScore">
+
+Own Car (0/1): <input type="number" name="OwnCar">
+
+Persons Visiting: <input type="number" name="NumberOfPersonVisiting">
+
+Children Visiting: <input type="number" name="NumberOfChildrenVisiting">
+
+Designation:
+<select name="Designation">
+  <option>Executive</option>
+  <option>Manager</option>
+  <option>Senior Manager</option>
+  <option>AVP</option>
+</select>
+
+Monthly Income: <input type="number" name="MonthlyIncome">
+
+<button type="submit">Predict</button>
+
+</form>
+</div>
+</body>
+</html>
